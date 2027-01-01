@@ -4,6 +4,8 @@ An AI-powered research assistant that can understand user questions and intellig
 
 The system combines Retrieval-Augmented Generation (RAG), vector embeddings, ChromaDB, web search, and LLM-based answer generation into a multi-tool AI agent.
 
+**Live app:** [Open AI Knowledge & Research Agent](https://ai-knowledge-research-agent-fkcymwk8q7eqbefsdnmzfj.streamlit.app/)
+
 ---
 
 ## 🚀 Features
@@ -244,3 +246,4 @@ TAVILY_API_KEY = "your-tavily-key"
 ```
 
 Use your actual key values in Streamlit's Secrets settings, never in GitHub. The app creates its ChromaDB database and document registry under `data/` at runtime. Community Cloud local storage is ephemeral, so uploaded documents and their index can be lost when the app restarts or redeploys. Uploaded documents are shared across visitors of the public app; do not upload sensitive files.
+
