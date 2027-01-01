@@ -1,6 +1,7 @@
 import streamlit as st
 import tempfile
 import os
+from pathlib import Path
 
 from src.agent import agent
 from src.document_loader import load_pdf
@@ -25,6 +26,21 @@ st.set_page_config(
     page_icon="🤖",
     layout="wide"
 )
+
+
+def configure_secrets():
+    """Expose Streamlit Cloud secrets to modules using environment variables."""
+    for key in ("OPENROUTER_API_KEY", "TAVILY_API_KEY"):
+        if key not in os.environ:
+            try:
+                value = st.secrets.get(key)
+            except Exception:
+                value = None
+            if value:
+                os.environ[key] = str(value)
+
+
+configure_secrets()
 
 
 # ==========================================
@@ -93,6 +109,7 @@ with st.sidebar:
                         # Temporary file
                         # ------------------------------
 
+                        temp_path = None
                         with tempfile.NamedTemporaryFile(
                             delete=False,
                             suffix=".pdf"
@@ -211,9 +228,8 @@ with st.sidebar:
 
                         )
 
-                        os.remove(
-                            temp_path
-                        )
+                        os.remove(temp_path)
+                        temp_path = None
 
                     st.success(
                         "PDF processed successfully!"
@@ -221,7 +237,7 @@ with st.sidebar:
 
                 except Exception as error:
 
-                    if "temp_path" in locals():
+                    if temp_path:
 
                         if os.path.exists(
                             temp_path
@@ -535,9 +551,7 @@ if st.button(
                 "The AI agent encountered an error."
             )
 
-            st.exception(
-                error
-            )
+            st.error(str(error))
 
 
 # ==========================================

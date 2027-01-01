@@ -7,10 +7,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-API_KEY = os.getenv(
-    "OPENROUTER_API_KEY"
-)
-
 API_URL = (
     "https://openrouter.ai/api/v1/chat/completions"
 )
@@ -20,11 +16,13 @@ MODEL = "openrouter/free"
 
 def call_openrouter(prompt):
 
-    if not API_KEY:
+    api_key = os.getenv("OPENROUTER_API_KEY")
+
+    if not api_key:
 
         raise RuntimeError(
-            "OPENROUTER_API_KEY is not configured "
-            "in the .env file."
+            "OPENROUTER_API_KEY is not configured. "
+            "Add it to the environment or Streamlit secrets."
         )
 
     try:
@@ -34,7 +32,7 @@ def call_openrouter(prompt):
             API_URL,
 
             headers={
-                "Authorization": f"Bearer {API_KEY}",
+                "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json"
             },
 

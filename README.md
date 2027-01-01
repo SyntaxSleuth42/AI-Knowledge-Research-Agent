@@ -234,3 +234,13 @@ Sachin Patel
 Master of Computer Applications (MCA)
 
 AI / Python / Data Analysis / Web Development
+## Deploy on Streamlit Community Cloud
+
+Create an app from this repository, using the `main` branch and `app.py` as the entry point. In the app settings, add both secrets:
+
+```toml
+OPENROUTER_API_KEY = "your-openrouter-key"
+TAVILY_API_KEY = "your-tavily-key"
+```
+
+Use your actual key values in Streamlit's Secrets settings, never in GitHub. The app creates its ChromaDB database and document registry under `data/` at runtime. Community Cloud local storage is ephemeral, so uploaded documents and their index can be lost when the app restarts or redeploys. Uploaded documents are shared across visitors of the public app; do not upload sensitive files.

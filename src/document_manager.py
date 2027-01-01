@@ -1,8 +1,11 @@
 import json
 import os
+from pathlib import Path
 
 
-DOCUMENTS_FILE = "documents.json"
+DATA_DIR = Path(os.getenv("APP_DATA_DIR", Path(__file__).resolve().parent.parent / "data"))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+DOCUMENTS_FILE = DATA_DIR / "documents.json"
 
 
 def load_documents():

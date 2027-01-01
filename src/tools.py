@@ -60,15 +60,13 @@ def calculator(expression):
 
 def web_search(query):
 
-    api_key = os.getenv(
-        "TAVILY_API_KEY"
-    )
+    api_key = os.getenv("TAVILY_API_KEY")
 
     if not api_key:
 
         raise RuntimeError(
-            "TAVILY_API_KEY is not configured "
-            "in the .env file."
+            "TAVILY_API_KEY is not configured. "
+            "Add it to the environment or Streamlit secrets."
         )
 
     try:
